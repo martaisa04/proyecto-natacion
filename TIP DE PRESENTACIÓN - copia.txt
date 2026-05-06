@@ -1,0 +1,155 @@
+TIP DE PRESENTACIÓN
+
+Puedes decir:
+
+“El sistema permite usar cámaras externas como dispositivos móviles para mejorar la captura en tiempo real.”
+
+👉 Eso suma puntos 🔥
+
+⚠️ IMPORTANTE
+
+El problema de lentitud:
+
+👉 NO es la cámara
+👉 Es el procesamiento (YOLO + MediaPipe)
+
+🚀 CONCLUSIÓN
+✔️ Sí puedes usar celular
+✔️ Es útil como cámara
+❌ No cambia mucho el rendimiento
+🔥 Se ve más pro
+
+Si quieres:
+
+👉 te enseño a conectarlo paso a paso con DroidCam
+👉 y dejarlo listo en 5 minutos
+
+Solo dime: “quiero usar el celular como cámara” 📱🔥
+
+OPCIÓN 3 — Mostrar en el celular (PRO)
+
+👉 Tu PC corre todo
+👉 El celular solo ve el resultado
+
+Ejemplo:
+
+Haces un servidor (Flask)
+Abres desde el celular
+Ves la cámara en vivo algo asi eso se puede hacer en que momento
+
+Sí, eso se puede hacer 👍 y es una muy buena idea, pero hay un momento correcto para hacerlo.
+
+Te lo explico como ingeniero (orden real de proyecto):
+
+🧠 ¿CUÁNDO HACER ESO?
+
+👉 NO ahora mismo
+
+Porque tú estás en fase:
+
+✔️ IA funcionando
+✔️ detección
+✔️ lógica básica
+🎯 Momento correcto
+
+Hazlo cuando ya tengas:
+
+✔️ YOLO funcionando
+✔️ MediaPipe estable
+✔️ Alguna lógica (ej: brazos arriba, alerta)
+
+👉 O sea: fase final / presentación
+
+🚀 ¿QUÉ ES EXACTAMENTE ESO?
+
+👉 Convertir tu programa en un “stream web”
+
+Tu PC hace esto:
+
+Cámara + IA → genera video
+
+Y lo convierte en:
+
+http://192.168.X.X:5000
+
+👉 Tu celular entra ahí y ve todo en vivo 📱
+
+🔥 ¿QUÉ NECESITAS?
+1. Flask (servidor web)
+pip install flask
+2. Crear un servidor de video
+
+Ejemplo base (simplificado):
+
+from flask import Flask, Response
+import cv2
+
+app = Flask(__name__)
+cap = cv2.VideoCapture(0)
+
+def generar_frames():
+    while True:
+        success, frame = cap.read()
+        if not success:
+            break
+        else:
+            _, buffer = cv2.imencode('.jpg', frame)
+            frame = buffer.tobytes()
+
+            yield (b'--frame\r\n'
+                   b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
+
+@app.route('/')
+def video():
+    return Response(generar_frames(),
+                    mimetype='multipart/x-mixed-replace; boundary=frame')
+
+app.run(host='0.0.0.0', port=5000)
+3. Abrir en el celular
+
+👉 Conecta el celular al mismo WiFi
+👉 Entra a:
+
+http://TU_IP:5000
+
+(Ejemplo: http://192.168.1.10:5000)
+
+⚠️ IMPORTANTE
+
+👉 Eso por ahora SOLO muestra cámara
+👉 Luego le metes tu IA (YOLO + MediaPipe)
+
+🔥 ¿CUÁNDO TE LO RECOMIENDO?
+
+👉 Después de que hagas:
+
+detección de brazos
+lógica de alerta
+optimización
+🧠 POR QUÉ NO AHORA
+
+Si lo haces ya:
+
+te enredas con red + servidor ❌
+todavía estás armando la lógica ❌
+
+👉 primero termina IA → luego lo muestras bonito
+
+🚀 PLAN IDEAL
+✔️ IA completa
+✔️ lógica de ahogamiento
+🔥 Flask (mostrar en celular)
+🎯 presentación
+🎯 FRASE PRO (para tu proyecto)
+
+“El sistema permite visualizar la detección en tiempo real desde dispositivos móviles mediante streaming web.”
+
+🔥 Eso suena durísimo
+
+🚀 SI QUIERES
+
+Cuando llegues a ese punto dime:
+
+👉 “hagamos la versión web”
+
+y te lo dejo funcionando completo en celular 📱🔥

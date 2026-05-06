@@ -1,0 +1,2 @@
+self.pose_counter = 0
+self.last_results = None
